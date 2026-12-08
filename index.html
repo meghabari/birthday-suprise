@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#270d42">
+    <title>Special Birthday Surprise ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- BACKGROUND STARS -->
+    <div class="stars" aria-hidden="true"></div>
+
+    <!-- PASSWORD LOCK SCREEN -->
+    <div class="birthday-lock-layout" id="lockScreen">
+
+        <div class="birthday-left-panel">
+
+            <div class="photo-frame">
+                <div class="photo-glow"></div>
+                <img src="mam.jpeg" alt="Birthday Mam">
+                <div class="photo-label">OUR MOST SPECIAL PERSON ✨</div>
+            </div>
+
+            <div class="emotional-wish-box">
+
+                <div class="wish-top">✦ A LETTER FROM MY HEART ✦</div>
+
+                <h1>Happy Birthday</h1>
+                <h2>Dear Mrinalini Singh Mam ❤️</h2>
+
+                <p class="wish-intro">
+                    Some people enter our lives and make everything
+                    a little more beautiful. You are one of those
+                    rare and wonderful people, Mam.
+                </p>
+
+                <div class="wish-divider">❦</div>
+
+                <h3>✨ A Little Shayari For You</h3>
+
+                <p class="shayari">
+                    Aapki muskurahat se roshan rahe har savera,<br>
+                    Aapke chehre par khushiyon ka ho basera.<br>
+                    Aap jaisa khoobsurat dil milna hai mushkil,<br>
+                    Aapki har khwahish poori ho, yahi dua hai dil se har pal.
+                </p>
+
+                <div class="wish-divider">❦</div>
+
+                <h3>🙏 My Heartfelt Blessings</h3>
+
+                <p>
+                    May God bless you with endless happiness,
+                    good health, peace and success. May every
+                    kindness you have given to others return to
+                    you a thousand times more.
+                </p>
+
+                <div class="wish-divider">❦</div>
+
+                <h3>💗 A Few Words About You</h3>
+
+                <p>
+                    Your kindness, patience, beautiful smile and
+                    the way you make people feel valued are truly
+                    special. You are not just an amazing teacher,
+                    but a wonderful human being. The respect and
+                    affection you earn come from the beautiful
+                    person you are.
+                </p>
+
+                <div class="wish-footer">
+                    Made with endless respect & love ❤️
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RIGHT PASSWORD PANEL -->
+        <div class="birthday-right-panel">
+
+            <div class="vault-orbit orbit-one" aria-hidden="true"></div>
+            <div class="vault-orbit orbit-two" aria-hidden="true"></div>
+
+            <div class="vault-content">
+
+                <div class="vault-crown">💖</div>
+
+                <p class="vault-small-heading">A LITTLE SURPRISE FOR YOU</p>
+
+                <h1 class="vault-title">Made With Love</h1>
+
+                <p class="vault-subtitle">
+                    Because you deserve something beautiful ❤️
+                </p>
+
+                <div class="vault-lock-icon">💗</div>
+
+                <p class="vault-enter-text">ENTER YOUR SECRET CODE</p>
+
+                <input type="password" id="password" maxlength="8" readonly hidden>
+
+                <div class="vault-password-dots" id="passwordDots">
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                </div>
+
+                <div class="vault-keypad">
+
+                    <button type="button" onclick="pressNumber('1')">1</button>
+                    <button type="button" onclick="pressNumber('2')">2</button>
+                    <button type="button" onclick="pressNumber('3')">3</button>
+
+                    <button type="button" onclick="pressNumber('4')">4</button>
+                    <button type="button" onclick="pressNumber('5')">5</button>
+                    <button type="button" onclick="pressNumber('6')">6</button>
+
+                    <button type="button" onclick="pressNumber('7')">7</button>
+                    <button type="button" onclick="pressNumber('8')">8</button>
+                    <button type="button" onclick="pressNumber('9')">9</button>
+
+                    <button type="button" class="vault-action" onclick="clearPassword()">C</button>
+                    <button type="button" onclick="pressNumber('0')">0</button>
+                    <button type="button" class="vault-action" onclick="deleteNumber()">⌫</button>
+
+                </div>
+
+                <button class="vault-unlock-btn" onclick="unlock()" type="button">
+                    <span>UNLOCK YOUR SURPRISE</span>
+                    <span class="unlock-star">✨</span>
+                </button>
+
+                <p id="error" class="royal-error"></p>
+
+                <div class="vault-bottom-note">
+                    A LITTLE WORLD OF HAPPINESS, MADE JUST FOR YOU ❤️
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- GIFT SCREEN -->
+    <div id="giftScreen" class="gift-screen" style="display:none;">
+
+        <div class="gift-stars" aria-hidden="true">✦　✧　✦　✧　✦</div>
+
+        <div class="gift-top-label">A LITTLE MOMENT OF HAPPINESS</div>
+
+        <div class="gift-decoration gift-left" aria-hidden="true">🌸</div>
+        <div class="gift-decoration gift-right" aria-hidden="true">🌹</div>
+
+        <div class="gift-orbit" aria-hidden="true">
+            <span>✦</span>
+            <span>✧</span>
+            <span>♡</span>
+            <span>✦</span>
+        </div>
+
+        <div class="gift-content">
+
+            <p class="gift-eyebrow">SOMETHING BEAUTIFUL IS WAITING</p>
+
+            <h1>A Little Surprise</h1>
+            <h2>Just For You, Mam ❤️</h2>
+
+            <button class="gift-box" onclick="openGift()" type="button" aria-label="Open the gift">🎁</button>
+
+            <div class="gift-instruction">
+                A special gift, filled with love and warm wishes
+            </div>
+
+            <button class="gift-open-btn" onclick="openGift()" type="button">
+                OPEN MY SURPRISE <span>✧</span>
+            </button>
+
+            <p class="gift-bottom-text">MADE WITH LOVE, JUST FOR YOU</p>
+
+        </div>
+    </div>
+
+   <!-- MAIN BIRTHDAY PAGE -->
+<div id="birthdayPage" style="display:none;">
+
+    <div class="floating-hearts" aria-hidden="true">💗 ✨ 💖 🌸</div>
+
+    
+
+    <!-- BIRTHDAY HERO -->
+    <section class="birthday-hero" id="homeSection">
+
+        <h1>Happy Birthday</h1>
+        <h2>Miss Mrinalini Singh Mam</h2>
+
+        <div class="cake">🎂</div>
+
+        <p class="hero-message">
+            You are not just a teacher,
+            you are an inspiration.
+            May your life always shine
+            with happiness and love! ❤️
+        </p>
+
+        <button class="discover-btn" onclick="discoverSurprise()" type="button">
+            DISCOVER YOUR SURPRISE ✨
+        </button>
+
+    </section>
+        <!-- SECRET MESSAGES -->
+        <section class="special-section" id="specialMessages">
+
+            <h2>💌 Some Secret Messages For You 💌</h2>
+
+            <p class="secret-subtitle">
+                Every card has a little surprise... Tap to reveal ❤️
+            </p>
+
+            <div class="secret-grid">
+
+                <button class="secret-card" onclick="toggleMessage(this)" type="button" aria-expanded="false">
+                    <span class="card-inner">
+                        <span class="card-front">
+                            <span class="secret-icon">🎂</span>
+                            <strong>A Birthday Wish</strong>
+                            <small>Made Just For You ✨</small>
+                        </span>
+                        <span class="card-back">
+                            <strong>Happy Birthday Mam! ❤️</strong>
+                            <span>
+                                Wishing you a day filled with endless happiness,
+                                beautiful smiles and unforgettable memories.
+                                May every dream of yours come true.
+                                You deserve all the love and happiness in the world! 🎂💖
+                            </span>
+                        </span>
+                    </span>
+                </button>
+
+                <button class="secret-card" onclick="toggleMessage(this)" type="button" aria-expanded="false">
+                    <span class="card-inner">
+                        <span class="card-front">
+                            <span class="secret-icon">🌸</span>
+                            <strong>A Little Prayer</strong>
+                            <small>From The Bottom Of My Heart ✨</small>
+                        </span>
+                        <span class="card-back">
+                            <strong>My Heartfelt Blessings 🙏</strong>
+                            <span>
+                                May God bless you with good health,
+                                endless happiness, peace and success.
+                                May your life always be filled with beautiful
+                                moments and countless reasons to smile.
+                                Stay blessed always, Mam! ❤️
+                            </span>
+                        </span>
+                    </span>
+                </button>
+
+                <button class="secret-card" onclick="toggleMessage(this)" type="button" aria-expanded="false">
+                    <span class="card-inner">
+                        <span class="card-front">
+                            <span class="secret-icon">💝</span>
+                            <strong>Words Of Gratitude</strong>
+                            <small>Something I Want To Say ✨</small>
+                        </span>
+                        <span class="card-back">
+                            <strong>Thank You From My Heart 🌷</strong>
+                            <span>
+                                Thank you for guiding me, supporting me
+                                and teaching me so many things.
+                                You are not just a teacher,
+                                you are a wonderful inspiration.
+                                I will always be grateful to you! ❤️
+                            </span>
+                        </span>
+                    </span>
+                </button>
+
+                <button class="secret-card" onclick="toggleMessage(this)" type="button" aria-expanded="false">
+                    <span class="card-inner">
+                        <span class="card-front">
+                            <span class="secret-icon">🥺</span>
+                            <strong>One Thing I Regret</strong>
+                            <small>A Few Words From Me ✨</small>
+                        </span>
+                        <span class="card-back">
+                            <strong>Sorry Mam ❤️</strong>
+                            <span>
+                                Sorry for all my mistakes.
+                                I never wanted to hurt you or disappoint you.
+                                Please forgive me for anything I did wrong.
+                                You will always be important to me. 🥺
+                            </span>
+                        </span>
+                    </span>
+                </button>
+
+                <button class="secret-card" onclick="toggleMessage(this)" type="button" aria-expanded="false">
+                    <span class="card-inner">
+                        <span class="card-front">
+                            <span class="secret-icon">🦋</span>
+                            <strong>A Promise From My Heart</strong>
+                            <small>Something To Remember ✨</small>
+                        </span>
+                        <span class="card-back">
+                            <strong>Never Change Mam! 💗</strong>
+                            <span>
+                                Your kindness, your smile and your beautiful nature
+                                make you truly special.
+                                Never lose the wonderful person you are.
+                                Always keep smiling and stay the same! 🌸
+                            </span>
+                        </span>
+                    </span>
+                </button>
+
+                <button class="secret-card" onclick="toggleMessage(this)" type="button" aria-expanded="false">
+                    <span class="card-inner">
+                        <span class="card-front">
+                            <span class="secret-icon">💌</span>
+                            <strong>A Request From Me</strong>
+                            <small>Please Read This ✨</small>
+                        </span>
+                        <span class="card-back">
+                            <strong>Please Don't Change Mam ❤️</strong>
+                            <span>
+                                Please don't change, Mam.
+                                I hope you always stay the same caring,
+                                loving and wonderful person.
+                                No matter what happens, you will always
+                                have a special place in my heart. 💖
+                            </span>
+                        </span>
+                    </span>
+                </button>
+
+            </div>
+
+            <div class="next-surprise-area">
+                <p>There Is Still Something Special Waiting For You 💗</p>
+                <button class="next-surprise-btn" onclick="openBirthdayBanner()" type="button">
+                    OPEN NEXT SURPRISE ✨ <span>💝</span>
+                </button>
+            </div>
+
+        </section>
+
+        <!-- BIRTHDAY BANNER -->
+        <section class="royal-birthday-banner" id="birthdayBanner">
+
+            <div class="birthday-glow" aria-hidden="true"></div>
+
+            <div class="banner-balloons" aria-hidden="true">
+                <span>🎈</span>
+                <span>🎈</span>
+                <span>🎈</span>
+                <span>🎈</span>
+            </div>
+
+            <div class="banner-content">
+
+                <div class="birthday-crown">👑</div>
+
+                <p class="banner-small-title">✨ TODAY IS ALL ABOUT YOU ✨</p>
+
+                <h1>Happy Birthday <span>Dear Mam!</span></h1>
+
+                <div class="banner-cake">🎂</div>
+
+                <p class="banner-message">
+                    A Beautiful Day For A Beautiful Soul
+                </p>
+
+                <div class="banner-divider">
+                    <span>💗</span>
+                    <span>✨</span>
+                    <span>💗</span>
+                </div>
+
+                <p class="banner-wish">
+                    May your life always shine with happiness,
+                    love, laughter and countless blessings.
+                </p>
+
+                <div class="banner-confetti">🎊 🎉 🦋 🎊</div>
+
+                <div class="next-surprise-area">
+                    <p>And Now, Let's Celebrate Your Beautiful Memories! 🌸</p>
+                    <button class="next-surprise-btn" onclick="openMemoryGallery()" type="button">
+                        VIEW BEAUTIFUL MEMORIES 📸 <span>💖</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+       
+<!-- PREMIUM BIRTHDAY MEMORY GALLERY -->
+<section class="gallery-section" id="memoryGallery">
+
+    <div class="gallery-decoration" aria-hidden="true">✦ ✧ ✦ ✧ ✦</div>
+
+    <p class="gallery-top-title">A SPECIAL COLLECTION FOR SOMEONE SPECIAL</p>
+
+    <h2 class="gallery-main-heading">
+        Beautiful Memories
+    </h2>
+
+    <div class="gallery-golden-line"></div>
+
+    <p class="gallery-subtitle">
+        Every picture holds a story, every memory holds a feeling ❤️
+    </p>
+
+    <div class="gallery-highlight">
+        <span>🎁</span>
+        <div>
+            <h3>A Gift Of Memories</h3>
+            <p>Open every little gift to discover a beautiful moment.</p>
+        </div>
+        <span>💝</span>
+    </div>
+
+    <div class="gallery-grid">
+
+        <!-- PHOTO 1 -->
+        <div class="memory-photo">
+            <div class="gift-box" onclick="revealMemory(this)">
+                <span class="gift-number">01</span>
+                <div class="gift-emoji">🎁</div>
+                <h3>A Little Surprise</h3>
+                <p>Tap to discover ❤️</p>
+            </div>
+            <div class="revealed-photo">
+                <img class="js-open-photo" src="image1.jpeg" alt="Memory 1" loading="lazy" tabindex="0" role="button">
+                <div class="photo-caption">A Beautiful Smile 🌸</div>
+            </div>
+        </div>
+
+        <!-- PHOTO 2 -->
+        <div class="memory-photo">
+            <div class="gift-box" onclick="revealMemory(this)">
+                <span class="gift-number">02</span>
+                <div class="gift-emoji">🎁</div>
+                <h3>A Little Surprise</h3>
+                <p>Tap to discover ❤️</p>
+            </div>
+            <div class="revealed-photo">
+                <img class="js-open-photo" src="image2.jpeg" alt="Memory 2" loading="lazy" tabindex="0" role="button">
+                <div class="photo-caption">Precious Moments 💗</div>
+            </div>
+        </div>
+
+        <!-- PHOTO 3 -->
+        <div class="memory-photo">
+            <div class="gift-box" onclick="revealMemory(this)">
+                <span class="gift-number">03</span>
+                <div class="gift-emoji">🎁</div>
+                <h3>A Little Surprise</h3>
+                <p>Tap to discover ❤️</p>
+            </div>
+            <div class="revealed-photo">
+                <img class="js-open-photo" src="image3.jpeg" alt="Memory 3" loading="lazy" tabindex="0" role="button">
+                <div class="photo-caption">Forever Remembered ✨</div>
+            </div>
+        </div>
+
+        <!-- PHOTO 4 -->
+        <div class="memory-photo">
+            <div class="gift-box" onclick="revealMemory(this)">
+                <span class="gift-number">04</span>
+                <div class="gift-emoji">🎁</div>
+                <h3>A Little Surprise</h3>
+                <p>Tap to discover ❤️</p>
+            </div>
+            <div class="revealed-photo">
+                <img class="js-open-photo" src="image4.jpeg" alt="Memory 4" loading="lazy" tabindex="0" role="button">
+                <div class="photo-caption">A Special Memory 💝</div>
+            </div>
+        </div>
+
+        <!-- PHOTO 5 -->
+        <div class="memory-photo">
+            <div class="gift-box" onclick="revealMemory(this)">
+                <span class="gift-number">05</span>
+                <div class="gift-emoji">🎁</div>
+                <h3>A Little Surprise</h3>
+                <p>Tap to discover ❤️</p>
+            </div>
+            <div class="revealed-photo">
+                <img class="js-open-photo" src="image5.jpeg" alt="Memory 5" loading="lazy" tabindex="0" role="button">
+                <div class="photo-caption">Always Special 🦋</div>
+            </div>
+        </div>
+
+        <!-- PHOTO 6 -->
+        <div class="memory-photo">
+            <div class="gift-box" onclick="revealMemory(this)">
+                <span class="gift-number">06</span>
+                <div class="gift-emoji">🎁</div>
+                <h3>A Little Surprise</h3>
+                <p>Tap to discover ❤️</p>
+            </div>
+            <div class="revealed-photo">
+                <img class="js-open-photo" src="image6.jpeg" alt="Memory 6" loading="lazy" tabindex="0" role="button">
+                <div class="photo-caption">A Moment To Treasure ❤️</div>
+            </div>
+        </div>
+
+        <!-- PHOTO 7 -->
+        <div class="memory-photo">
+            <div class="gift-box" onclick="revealMemory(this)">
+                <span class="gift-number">07</span>
+                <div class="gift-emoji">🎁</div>
+                <h3>A Little Surprise</h3>
+                <p>Tap to discover ❤️</p>
+            </div>
+            <div class="revealed-photo">
+                <img class="js-open-photo" src="image7.jpeg" alt="Memory 7" loading="lazy" tabindex="0" role="button">
+                <div class="photo-caption">A Heartfelt Memory 🌷</div>
+            </div>
+        </div>
+
+        <!-- PHOTO 8 -->
+        <div class="memory-photo">
+            <div class="gift-box" onclick="revealMemory(this)">
+                <span class="gift-number">08</span>
+                <div class="gift-emoji">🎁</div>
+                <h3>A Little Surprise</h3>
+                <p>Tap to discover ❤️</p>
+            </div>
+            <div class="revealed-photo">
+                <img class="js-open-photo" src="image8.jpeg" alt="Memory 8" loading="lazy" tabindex="0" role="button">
+                <div class="photo-caption">A Beautiful Soul 👑</div>
+            </div>
+        </div>
+
+        <!-- PHOTO 9 -->
+        <div class="memory-photo">
+            <div class="gift-box" onclick="revealMemory(this)">
+                <span class="gift-number">09</span>
+                <div class="gift-emoji">🎁</div>
+                <h3>A Little Surprise</h3>
+                <p>Tap to discover ❤️</p>
+            </div>
+            <div class="revealed-photo">
+                <img class="js-open-photo" src="image9.jpeg" alt="Memory 9" loading="lazy" tabindex="0" role="button">
+                <div class="photo-caption">Forever In Our Hearts 💖</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- GALLERY ENDING -->
+    <div class="gallery-ending">
+        <div class="ending-flowers">🌹 ✨ 🌹</div>
+        <h3>Every Picture Holds A Beautiful Story</h3>
+        <p>
+            Some moments become memories,
+            but some people become a beautiful part of our hearts.
+        </p>
+        <h2>Happy Birthday Mam! ❤️</h2>
+        <div class="gallery-hearts">💗 ✨ 💝 ✨ 💗</div>
+    </div>
+
+</section>
+
+</div>
+<!-- END MAIN BIRTHDAY PAGE -->
+
+    <!-- ROYAL WELCOME - OVERLAY -->
+    <section class="royal-welcome" id="royalWelcome" aria-label="Welcome">
+        <div class="welcome-inner">
+
+            <div class="welcome-stars" aria-hidden="true">✦ ✧ ✦ ✧ ✦</div>
+
+            <div class="welcome-crown">👑</div>
+
+            <p class="welcome-small">A ROYAL CELEBRATION BEGINS</p>
+
+            <h1>Happy Birthday</h1>
+
+            <h2>Miss Mrinalini Singh Mam</h2>
+
+            <div class="welcome-roses">🌹 ✨ 🌹</div>
+
+            <p class="welcome-text">
+                Today is not just another day.
+                It is a celebration of a wonderful person
+                who deserves all the happiness in the world.
+                <br>
+                A little surprise, made with lots of love! ❤️
+            </p>
+
+            <button class="welcome-enter" onclick="closeRoyalWelcome()" type="button">
+                ENTER YOUR CELEBRATION ✨
+            </button>
+
+            <div class="welcome-bottom">MADE WITH LOVE ❤️</div>
+
+        </div>
+    </section>
+
+    <!-- PHOTO LIGHTBOX -->
+    <div class="photo-lightbox" id="photoLightbox" aria-modal="true" role="dialog" aria-label="Photo preview">
+
+        <button class="close-photo" type="button" aria-label="Close photo preview">×</button>
+
+        <img id="expandedPhoto" src="" alt="Expanded Memory">
+
+        <p>Beautiful Memories Forever ❤️</p>
+
+    </div>
+    
+<!-- =====================================
+     FINAL BIRTHDAY CELEBRATION
+===================================== -->
+
+
+<!-- =====================================
+     FINAL BIRTHDAY SECTION
+===================================== -->
+
+<section id="finalBirthdaySection" class="final-birthday-section">
+
+    <div class="final-intro">
+        <span class="final-crown">👑</span>
+
+        <h2>One Last Surprise!</h2>
+
+        <p>
+            Something magical is waiting for you...
+        </p>
+
+        <button class="final-next-btn" onclick="showBirthdayFinale()" type="button">
+            NEXT SURPRISE ✨
+        </button>
+    </div>
+
+</section>
+
+
+<!-- FULL SCREEN CELEBRATION -->
+
+<div id="birthdayFinale" class="birthday-finale" role="dialog" aria-modal="true" aria-label="Birthday celebration">
+
+    <div class="final-glow" aria-hidden="true"></div>
+
+    <div class="final-balloons" aria-hidden="true">
+        <span>🎈</span>
+        <span>🎈</span>
+        <span>🎈</span>
+        <span>🎈</span>
+        <span>🎈</span>
+        <span>🎈</span>
+    </div>
+
+    <div class="final-confetti" aria-hidden="true">
+        <span>🎊</span>
+        <span>✨</span>
+        <span>🎉</span>
+        <span>💖</span>
+        <span>🌟</span>
+        <span>🎊</span>
+        <span>🎉</span>
+        <span>✨</span>
+    </div>
+
+    <div class="final-content">
+
+        <p class="final-small-text">
+            A LITTLE MESSAGE FROM THE HEART ❤️
+        </p>
+
+        <h1 class="final-happy">
+            HAPPY
+            <span>BIRTHDAY</span>
+        </h1>
+
+        <div class="final-cake">🎂</div>
+
+        <h2 class="final-name">
+            Miss Mrinalini Singh Mam
+        </h2>
+
+        <div class="final-message-card final-special-message">
+            <p>Today is not just your birthday, it's a celebration of a beautiful person who makes the world around her a little brighter. Some people come into our lives and become beautiful memories, and you are one of those special people. Every little conversation, every smile, every laugh and every moment spent with you will always remain close to my heart. Sometimes the simplest moments become the most precious memories, and I am genuinely grateful for all those moments. Maybe time will pass and days will change, but the memories created with you will always remain precious.</p>
+
+            <p>Thank you for being such a wonderful person, for your kindness, your patience, your support and for always spreading positive energy. Thank you for your beautiful smile and all those little things that make a big difference. You have a beautiful way of making things feel lighter. Sometimes just talking to you, listening to you or being around you makes the mind feel relaxed and peaceful. Your presence has that rare quality of bringing comfort, happiness and a smile without even trying. Your positive energy, your way of talking and your beautiful nature make you truly special. Never underestimate how much happiness your presence can bring to others.</p>
+
+            <p>And if I have ever unknowingly said something wrong, hurt you, disappointed you or made you feel bad in any way, I am genuinely sorry. Sometimes words don't come out the way we intend, but please know that there is always respect and genuine care behind my feelings for you. I never intend to make you feel that way, and I hope you will always forgive my little mistakes.</p>
+
+            <p>I wish you endless happiness, good health, peace, success and lots of love. May God bless you with strength during difficult times and fulfil every beautiful dream in your heart. May every new morning bring fresh hope, every day bring a reason to smile and every year bring beautiful opportunities. May you always be surrounded by people who respect you, appreciate you and make you feel as special as you truly are.</p>
+
+            <p>You may be just one person in this world, but for the people whose lives you touch, you can mean so much more than you imagine. Keep smiling, keep shining and keep being the wonderful person you are. The world needs more beautiful souls like you. Thank you for being you. You will always be remembered with respect, gratitude and a very special place in my heart.</p>
+
+            <p class="final-signoff">Stay Blessed. Stay Happy. Stay Amazing! 🌷<br>
+                Happy Birthday once again! ❤️🎂✨</p>
+
+        </div>
+
+        <div class="final-fireworks">
+            ✨ 🎆 ✨ 🎇 ✨
+        </div>
+
+        <div class="final-actions">
+            <button class="btn-primary" onclick="openBirthdayVideo()" type="button">
+                WATCH SPECIAL VIDEO 🎬
+            </button>
+            <button class="btn-ghost" onclick="backToMemories()" type="button">
+                CONTINUE 💖
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =================================
+     SPECIAL BIRTHDAY VIDEO SECTION
+================================= -->
+
+<section id="birthdayVideoSection" class="birthday-video-page" aria-label="Special video">
+
+    <div class="video-bg-glow" aria-hidden="true"></div>
+
+    <div class="video-page-content">
+
+        <span class="video-crown">👑</span>
+
+        <p class="video-top-text">
+            A LITTLE SURPRISE FOR YOU
+        </p>
+
+        <h1>
+            A Moment To <span>Remember</span>
+        </h1>
+
+        <p class="video-description">
+            Some moments are too beautiful to be forgotten...
+            So here is something special, made just for you. ❤️
+        </p>
+
+       
+<div class="special-video-card">
+
+    <div class="video-card-top">
+        ✨ A SPECIAL MEMORY ✨
+    </div>
+
+    <video
+        id="specialBirthdayVideo"
+        controls
+        playsinline
+        preload="metadata"
+        width="100%">
+
+        <source src="birthday-video.mp4" type="video/mp4">
+
+        Your browser does not support this video.
+    </video>
+
+    <p id="videoStatus" class="video-status" role="status" aria-live="polite">
+        Loading video…
+    </p>
+
+    <p class="video-bottom-text">
+        Made with love, just for you ❤️
+    </p>
+
+</div>
+
+
+        <div class="video-decoration">
+            💖 ✨ 🌷 ✨ 💖
+        </div>
+
+        <div class="video-actions">
+            <button class="btn-primary video-replay-btn" onclick="celebrateAgain()" type="button">
+                CELEBRATE AGAIN 🎉
+            </button>
+
+            <button class="btn-ghost video-back-btn" onclick="backToBirthdayFinale()" type="button">
+                ← BACK TO BIRTHDAY SURPRISE
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- MAIN BIRTHDAY SONG -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="birthday-song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SPECIAL GALLERY SONG -->
+<audio id="memoryMusic" loop preload="auto">
+    <source src="memory-song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- FINAL THANK YOU SECTION -->
+<section id="thankYouSection" class="thank-you-section">
+
+    <div class="thank-you-card">
+
+        <p class="section-eyebrow">THE END… BUT NOT REALLY</p>
+
+        <div class="thank-you-cartoon">
+            <img src="thankyou.png" alt="Dancing Happy Birthday cartoon" loading="lazy">
+        </div>
+
+        <h2>Thank You For Being You</h2>
+
+        <p class="thank-you-text">
+            Wishing you a year full of smiles, peace and beautiful moments. Happy Birthday, Mam! ❤️
+        </p>
+
+        <button class="btn-primary" onclick="celebrateAgain()" type="button">
+            CELEBRATE AGAIN 🎉
+        </button>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
